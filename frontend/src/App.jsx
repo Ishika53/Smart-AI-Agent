@@ -6,6 +6,11 @@ import remarkGfm from 'remark-gfm'
 import rehypeKatex from 'rehype-katex'
 import 'katex/dist/katex.min.css'
 import './App.css'
+
+// Backend URL
+const API_BASE_URL =
+  import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'
+
 function formatMath(text) {
   return text
     .replace(/<br\s*\/?>/gi, ' • ')
@@ -14,6 +19,7 @@ function formatMath(text) {
     .replace(/\\\[/g, '$$')
     .replace(/\\\]/g, '$$')
 }
+
 function formatTime(timestamp) {
   if (!timestamp) {
     return ''
@@ -142,7 +148,7 @@ function App() {
     setCopiedMessageId(null)
 
     try {
-      const response = await fetch('http://127.0.0.1:8000/chat', {
+      const response = await fetch(`${API_BASE_URL}/chat`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'

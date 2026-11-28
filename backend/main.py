@@ -10,11 +10,12 @@ from backend.agent import run_agent
 app = FastAPI(title="Smart AI Agent")
 
 
-# Allow our React frontend to communicate with the backend
+# Allow local and deployed React frontend to communicate
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        "http://localhost:5173"
+        "http://localhost:5173",
+        "https://smart-ai-agent-wheat.vercel.app",
     ],
     allow_credentials=True,
     allow_methods=["*"],
@@ -36,7 +37,6 @@ def home():
 # Chat API
 @app.post("/chat")
 def chat(request: ChatRequest):
-
     user_message = request.message
 
     answer = run_agent(user_message)
